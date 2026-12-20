@@ -49,9 +49,13 @@ const openai = new OpenAI({
     apiKey: process.env.OPENAI_API_KEY ?? '',
 });
 
+const perplexityBaseURL = process.env.PERPLEXITY_ENDPOINT ?? 'https://api.perplexity.ai/';
 const perplexity = new OpenAI({
     apiKey: process.env.PERPLEXITY_API_KEY ?? '',
-    baseURL: process.env.PERPLEXITY_ENDPOINT ?? 'https://api.perplexity.ai/',
+    baseURL: perplexityBaseURL,
+    ...(perplexityBaseURL.toLowerCase().includes('api.perplexity.ai')
+        ? { defaultHeaders: { 'X-Pplx-Integration': 'chatchat' } }
+        : {}),
 });
 
 export const runtime = 'edge';
